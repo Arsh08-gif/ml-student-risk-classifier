@@ -11,7 +11,7 @@ Please read the Phase 1 project guides before coding:
 > /docs/Phase1_Instructions_FAQs.md
 
 ### Install dependencies
-We highly suggest using the same python verison/environment you used for pacman projects to avoid compatiable issues.
+We highly suggest using the same python verison/environment you used for pacman projects to avoid compatibility issues.
 
 ```bash
 pip install -r requirements.txt
