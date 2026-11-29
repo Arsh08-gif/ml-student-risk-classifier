@@ -16,7 +16,7 @@ You **must** use the full data set for phase 2 (unlike in phase 1, where a mini 
 
 If you are working as a group of 2, you **must** make your submission as a **joint submission on Gradescope**. Failure to do so will result in a deduction to your project score under the "Report" catagory of the rubric.
 
-While also mentioned under "Report," it is critical that you include a link to your Git Repo in your report. We cannot grade your phase 2 work without this!!
+For your submission, you must make 3 overall submissions on Gradescope, 2 of which are for part 2 of the project. You must submit your code for part 1 for autograding, then you must submit your written report and lastly you must download and submit a .zip of your full project git for the commit associated with your report. This last item must have all files used to do your project so we can assess them. If certain claimed project elements or achievements cannot be reconstructed from the git commit provided, they will be treated as not done.
 
 
 
@@ -26,11 +26,11 @@ While also mentioned under "Report," it is critical that you include a link to y
 <ins>**Scope**</ins>
 
 You are expected to make a certain number of additions to phase 1 of the project based on group size. Note that these are **additions** and thus, they must be applied on top of the techniques applied in phase to net additional improvements (not in place of them). The options for extensions are outlined in full at the end of this section, though you may reach out to staff for approval and point allocation to ideas of your own.  
-Someone working alone must do 4 points of the below. A team working as a pair must do 7 points of the below. A project will lose 1 point from the “phase 2 scope” portion of the rubric per missed point of scope. If an item from the below appears to have little to no impact on results or was significantly incorrectly implemented, it may not be counted towards scope. If it was reasonably implemented and had some impact, but it is not entirely clear if that impact is positive or has any value, then this item may be counted as a “partially successful.” The rubric explains what percentage of “partial successes” can lead to what deduction, but here is the list with numbers by group size instead of percentages (assuming 4 scope points for solo work and 7 for a pair of students):
+Someone working alone must do 3 points of the below. A team working as a pair must do 6 points of the below. A project will lose 1 point from the “phase 2 scope” portion of the rubric per missed point of scope. If an item from the below appears to have little to no impact on results or was significantly incorrectly implemented, it may not be counted towards scope. If it was reasonably implemented and had some impact, but it is not entirely clear if that impact is positive or has any value, then this item may be counted as a “partially successful.” The rubric explains what percentage of “partial successes” can lead to what deduction, but here is the list with numbers by group size instead of percentages (assuming 4 scope points for solo work and 7 for a pair of students):
 
-Solo: \-1 for 2/4 partial successes, \-2 for 3/4 partial successes, \-3 for 4/4 partial successes
+Solo: \-1 for 2/3 partial successes, \-2 for 3/3 partial successes
 
-Duo: \-1 for 3/7 partial successes, \-2 for 5/7 partial successes, \-3 for 7/7 partial successes
+Duo: \-1 for 3/6 partial successes, \-2 for 5/6 partial successes, \-3 for 6/6 partial successes
 
 Your implementation of the below need not yield vast improvements in results, but must have some recognizable positive impact in a non-negligable number of cases to be counted as fully successful. Any results then **must** be highlighted in your report. Scope penalties can have an impact on the report (as they inherently limit what you write about in your report), but to a lesser degree (see the table above).  We reserve the right to increase the scope contribution of any of the below
 
@@ -69,7 +69,7 @@ Points in the below list reflect the scope contribution of that item. Extension 
 
 <ins>**Report**</ins>
 
-This should include an overview of the work, a link to your Git Repo, sections for each element from scope that was incorporated, a reflection (scored separately, see below) and a full bibliography. The sections on each scope element should include some details as to what that technique is, how it was implemented to address the given problem, and the results (with tables/figures as appropriate). There is no specific page minimum or limit, but I will say that the focus is primarily upon quality, not quantity. Focus on demonstrating a basic understanding of the topic, its contextual relevance to the problem, and clearly expressing your results and their degree of significance, **not** on length. For example, 1 to 2 good pages of text on a sub-topic plus supporting data in tables/graphs would be sufficient.  
+This should include an overview of the work, sections for each element from scope that was incorporated, a reflection (scored separately, see below) and a full bibliography. The sections on each scope element should include some details as to what that technique is, how it was implemented to address the given problem, and the results (with tables/figures as appropriate). There is no specific page minimum or limit, but I will say that the focus is primarily upon quality, not quantity. Focus on demonstrating a basic understanding of the topic, its contextual relevance to the problem, and clearly expressing your results and their degree of significance, **not** on length. For example, 1 to 2 good pages of text on a sub-topic plus supporting data in tables/graphs would be sufficient.  
 The report must be typed, but need not be done in LaTeX. If you choose not to use LaTeX, your mathematical content must be similarly well type-set as it would be had you used LaTeX, so be aware that you will either need to grapple with the general pain of LaTeX use or with the sometimes extremely difficult battle of trying to wrestle clean mathematical equations out of something like Microsoft Word. Which will be easier to use depends heavily on the nature of your project and will also depend somewhat on your group’s comfort level with LaTeX.  
 Please note that, as with other assessments, you may **not** use LLMs to generate non-negligible ideas or content included in your project and must understand all content you include in your project.  
 For groups of 2, a single report for both group members is submitted.
