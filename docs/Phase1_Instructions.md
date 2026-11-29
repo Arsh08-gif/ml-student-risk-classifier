@@ -2,7 +2,7 @@
 
 **Foundations of Artificial Intelligence — Spring 2026**
 
-**Phase 1 Duration:** ~1 week
+**Phase 1 Duration:** ~0.5 weeks
 
 **Repo Path:** `docs/Phase1_Instructions.md`
 
