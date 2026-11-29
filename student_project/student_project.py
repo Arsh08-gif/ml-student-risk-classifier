@@ -1,6 +1,6 @@
 # student_project/student_project.py
 """
-Student starter (broken by design) for CS5100 Phase 1.
+Student starter (broken by design) for CS4100/5100 Phase 1.
 This file is intentionally TODO-heavy. Students must implement the functions
 below to pass the tests.
 
