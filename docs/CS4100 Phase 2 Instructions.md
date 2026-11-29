@@ -28,9 +28,9 @@ For your submission, you must make 3 overall submissions on Gradescope, 2 of whi
 You are expected to make a certain number of additions to phase 1 of the project based on group size. Note that these are **additions** and thus, they must be applied on top of the techniques applied in phase to net additional improvements (not in place of them). The options for extensions are outlined in full at the end of this section, though you may reach out to staff for approval and point allocation to ideas of your own.  
 Someone working alone must do 3 points of the below. A team working as a pair must do 6 points of the below. A project will lose 1 point from the “phase 2 scope” portion of the rubric per missed point of scope. If an item from the below appears to have little to no impact on results or was significantly incorrectly implemented, it may not be counted towards scope. If it was reasonably implemented and had some impact, but it is not entirely clear if that impact is positive or has any value, then this item may be counted as a “partially successful.” The rubric explains what percentage of “partial successes” can lead to what deduction, but here is the list with numbers by group size instead of percentages (assuming 4 scope points for solo work and 7 for a pair of students):
 
-Solo: \-1 for 2/3 partial successes, \-2 for 3/3 partial successes
+Solo: \-1 for 1/3 partial successes, \-2 for 2/3 partial successes, \-3 for 3/3 partial successes
 
-Duo: \-1 for 3/6 partial successes, \-2 for 5/6 partial successes, \-3 for 6/6 partial successes
+Duo: \-1 for 2/6 partial successes, \-2 for 3/6 partial successes, \-3 for 4/6 partial successes
 
 Your implementation of the below need not yield vast improvements in results, but must have some recognizable positive impact in a non-negligable number of cases to be counted as fully successful. Any results then **must** be highlighted in your report. Scope penalties can have an impact on the report (as they inherently limit what you write about in your report), but to a lesser degree (see the table above).  We reserve the right to increase the scope contribution of any of the below
 
