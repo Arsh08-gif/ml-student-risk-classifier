@@ -58,7 +58,7 @@ Points in the below list reflect the scope contribution of that item. Extension 
       * **Hidden track:** score ≥ 6.0 earns 1 scope point; score ≥ 7.5
   earns 2 scope points
       * See the [leaderboard and submission
-  instructions](https://cs5100-rl-server.vercel.app/instructions) for
+  instructions](BLANK) for [NOTE: LINK TO BE UPDATED PRIOR TO 12/5/26]
   setup, starter code, and how to submit
 * Neural Networks (3 points, can only be scored once, can pick from the below options or some other model) 
   * Section 21.6 \- Recurrent Neural Network (RNN)  
