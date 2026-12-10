@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import RepeatedStratifiedKFold
 from sklearn.metrics import f1_score, roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,10 +17,10 @@ def load_full_data():
     """Load the full dataset (395 students), not the mini one."""
     return load_data(FULL_DATA)
 
-def make_folds(y, n_splits=5, seed=42):
-    """Split row positions into stratified folds. Returns a list of (train_idx, test_idx)."""
-    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
-    return list(skf.split(np.zeros(len(y)), y))
+def make_folds(y, n_splits=5, n_repeats=5, seed=42):
+    """5 stratified folds, repeated with 5 different shuffles = 25 (train_idx, test_idx) rounds."""
+    rskf = RepeatedStratifiedKFold(n_splits=n_splits, n_repeats=n_repeats, random_state=seed)
+    return list(rskf.split(np.zeros(len(y)), y))
 
 class FoldPreprocessor:
     """Learns preprocessing settings from training rows only, so test rows never influence them."""
@@ -69,14 +69,21 @@ def train_rf(X_train, y_train):
     rf = RandomForest(n_estimators=5, max_depth=4, sample_size=64, random_state=42)
     return rf.fit(X_train, y_train)
 
-def compare_models(df, models, folds):
-    """Run every model through the same folds. Returns one table row per model."""
+def compare_models(df, models, folds, baseline=None):
+    """Run every model through the same folds. If baseline is given, also report how often each model beat it."""
     rows = []
+    scores = {}
     for name, fit_fn in models.items():
         f1s, aucs = cross_validate(df, fit_fn, folds)
-        rows.append({"model": name,
-                     "F1_mean": f1s.mean(), "F1_std": f1s.std(),
-                     "AUC_mean": aucs.mean(), "AUC_std": aucs.std()})
+        scores[name] = (f1s, aucs)
+        row = {"model": name,
+               "F1_mean": f1s.mean(), "F1_std": f1s.std(),
+               "AUC_mean": aucs.mean(), "AUC_std": aucs.std()}
+        if baseline is not None:
+            base_f1s, base_aucs = scores[baseline]
+            row["F1_win_rate"] = (f1s > base_f1s).mean()
+            row["AUC_win_rate"] = (aucs > base_aucs).mean()
+        rows.append(row)
     return pd.DataFrame(rows).round(3)
 
 if __name__ == "__main__":

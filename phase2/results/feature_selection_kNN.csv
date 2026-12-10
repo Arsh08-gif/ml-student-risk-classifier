@@ -1,0 +1,8 @@
+model,F1_mean,F1_std,AUC_mean,AUC_std,F1_win_rate,AUC_win_rate
+kNN (all 56),0.111,0.077,0.557,0.062,0.0,0.0
+kNN importance k=5,0.359,0.085,0.634,0.044,1.0,0.84
+kNN filter k=5,0.434,0.092,0.659,0.052,1.0,0.88
+kNN importance k=10,0.296,0.1,0.645,0.07,0.96,0.84
+kNN filter k=10,0.321,0.114,0.605,0.067,1.0,0.68
+kNN importance k=20,0.223,0.098,0.579,0.064,0.84,0.52
+kNN filter k=20,0.187,0.071,0.562,0.07,0.8,0.52
