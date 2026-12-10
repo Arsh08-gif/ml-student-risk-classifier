@@ -1,0 +1,3 @@
+model,F1_mean,F1_std,AUC_mean,AUC_std
+Gradient Boosting,0.438,0.089,0.647,0.084
+Random Forest,0.419,0.07,0.669,0.033
