@@ -1,0 +1,6 @@
+model,F1_mean,F1_std,AUC_mean,AUC_std,F1_win_rate,AUC_win_rate
+GB (Phase 1),0.423,0.071,0.662,0.06,0.0,0.0
+RF (Phase 1),0.371,0.09,0.645,0.048,0.28,0.44
+kNN filter k=5,0.434,0.092,0.659,0.052,0.56,0.44
+Simple average,0.426,0.086,0.685,0.053,0.6,0.76
+Stacking,0.503,0.057,0.678,0.048,0.88,0.72
