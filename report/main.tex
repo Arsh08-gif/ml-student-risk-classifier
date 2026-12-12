@@ -35,7 +35,7 @@
     \textbf{Course:} CS5100 Foundations of Artificial Intelligence \\[0.2cm]
     \textbf{Final Project Report} \\[0.2cm]
     \textbf{Student:} Arshiya Hussain \\[0.2cm]
-    \textbf{Professor:} Prof. Jesse Stern
+    \textbf{Professor:} Jesse Stern
 }
 
 \date{}
@@ -59,7 +59,7 @@ from the features, since they are strongly correlated with $G3$ and would leak t
 \paragraph{Phase 1 recap.}
 Phase~1 built a baseline pipeline: categorical attributes are one-hot encoded
 and numeric attributes are scaled to $[0,1]$, giving 56 features. Two models
-were trained on these features: a scikit-learn Gradient Boosting
+were trained on these features : a scikit-learn~\cite{pedregosa2011sklearn} Gradient Boosting
 classifier~\cite{friedman2001greedy}, and a Random Forest implemented from scratch
 (Gini-based decision trees trained on bootstrap samples and combined by
 majority vote~\cite{breiman2001random}; 5 trees of depth 4, each trained on 64 sampled rows).
@@ -226,18 +226,14 @@ small subset of $k$ informative features and discards the rest before
 training~\cite{guyon2003feature}. I compared two common approaches.
 
 \paragraph{Filter method (ANOVA F-test).}
-Each feature is scored \emph{on its own} by how well it separates the two
-classes. For feature $j$, the F-statistic compares the spread between the class
-means to the spread within each class:
-\[
-  F_j = \frac{\sum_{c} n_c\,(\bar{x}_{j,c} - \bar{x}_j)^2 / (C-1)}
-             {\sum_{c}\sum_{i \in c} (x_{ij} - \bar{x}_{j,c})^2 / (N-C)},
-\]
-where $C=2$ is the number of classes, $n_c$ is the number of students in class
-$c$, $\bar{x}_{j,c}$ is the class mean and $\bar{x}_j$ is the overall mean. The
-$k$ features with the highest $F_j$ are kept. The filter is fast and stable, but
-it judges features one at a time, so it cannot see interactions between features
-and may keep redundant ones.
+Each feature is scored \emph{on its own} by how well it separates at-risk
+students from the others. The ANOVA F-test compares how far apart the two class
+averages are with how much students vary within each class. A high score means
+the groups differ clearly on that feature, and a score near one means the
+difference is no larger than random noise. The $k$ highest-scoring features are
+kept. This method is fast and stable, but because it looks at one feature at a
+time, it cannot detect features that matter only in combination, and it may keep
+redundant features that carry the same information.
 
 \paragraph{Model-based method (Gradient Boosting importance).}
 A Gradient Boosting model is trained on all features, and each feature is
@@ -552,8 +548,7 @@ $k$ informative ones before training, so that a model cannot fit chance
 patterns in weak features, which is a real risk with only 316 training students
 per round~\cite{guyon2003feature}. I compared two approaches, both fit on the
 training rows of each round only: a \emph{filter} method, which scores each
-feature on its own with the ANOVA F-test (how far apart the class means are,
-relative to the spread within each class), and a \emph{model-based} method, which
+feature on its own with the ANOVA F-test, and a \emph{model-based} method, which
 ranks features by their importance in a Gradient Boosting model. I expected
 selection to matter most for $k$-nearest neighbours, whose distance measure
 weights every feature equally, and least for decision trees, which already
@@ -595,9 +590,7 @@ moved Gradient Boosting's F1 anywhere between 0.35 and 0.44. A single split can
 therefore make a model look better or worse purely by chance, depending on which
 students land in the test set. I saw this happen to my own work: an improvement
 from feature selection that looked convincing on one set of folds disappeared once
-I averaged over 25 rounds of repeated stratified cross-validation. My opinion of
-the usefulness of cross-validation went up significantly. I used to see it as a
-formality, and now I see it as the step that decides whether a result can be
+I averaged over 25 rounds of repeated stratified cross-validation. Now I see this as the step that decides whether a result can be
 trusted at all, especially on a small dataset where the noise between splits is
 as large as the effects being measured.
 
@@ -614,8 +607,7 @@ each training round, I would split the training students again, try every value
 of $k$ on these inner folds, pick the best one, and only then evaluate that choice
 on the outer test fold. The test students would then play no part in choosing
 $k$, and the reported score would be an unbiased estimate of how the method
-performs on new students. I would also like to try a wider range of $k$ values and
-let $k$ differ between the filter and importance methods.
+performs on new students. 
 
 \subsection*{New techniques I would try}
 % 1--2 paragraphs. Which new scope item or technique, and why would it suit
@@ -643,7 +635,7 @@ For the Phase~1 tree models the effect on scores is small, but the pattern carri
 over to Phase~2, where it matters much more. Feature selection, distance-based
 models such as kNN, and online learning all give misleading results if test data
 are used during preprocessing. 
-\vspace{2.6cm}
+\vspace{5cm}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
