@@ -189,7 +189,7 @@ with ``at risk'' as the positive class:
         \emph{ranking} and does not depend on any threshold.
 \end{itemize}
 Because the standard deviations (about 0.05--0.09) are often larger than the
-differences between models, I also report a \textbf{win rate}: the fraction
+differences between models, I also report a \textbf{win rate}, the fraction
 of rounds in which a model beats its comparison model on the same test
 students. A win rate well above 0.5 means that an improvement is consistent,
 not only present on average.
@@ -237,7 +237,7 @@ redundant features that carry the same information.
 
 \paragraph{Model-based method (Gradient Boosting importance).}
 A Gradient Boosting model is trained on all features, and each feature is
-ranked by its \emph{importance}: the total reduction in impurity from all
+ranked by its \emph{importance}, the total reduction in impurity from all
 splits that use the feature, summed over the trees and normalised to sum to one.
 The $k$ most important features are kept. This ranks features by how a real model
 uses them, including non-linear effects, but the ranking comes from a single
@@ -259,7 +259,7 @@ then trained on the selected columns, and the wrapper passes only those
 columns to the model at prediction time. Because selection happens inside each
 round, test students never influence which features are chosen.
 
-I applied both methods with $k \in \{5, 10, 20\}$ to three models: the two
+I applied both methods with $k \in \{5, 10, 20\}$ to three models, the two
 Phase~1 models, and a $k$-nearest-neighbours (kNN) classifier with 15
 neighbours, which classifies a student by majority vote among the 15 most
 similar training students in Euclidean distance. kNN is the third model used
@@ -336,7 +336,7 @@ combination can cancel some of them out.
 The meta-model must be trained on predictions for students that the base models
 have \emph{not} seen. A model predicting its own training data is overconfident,
 and the meta-model would learn to trust it too much. The standard solution is
-\emph{out-of-fold} predictions: the training set is split into folds, each base
+\emph{out-of-fold} predictions, the training set is split into folds, each base
 model is trained on all folds but one and predicts the held-out fold, so every
 training student ends up with an honest prediction from every base model.
 
@@ -541,27 +541,17 @@ lucky splits.
 \section{Reflection}
 
 \subsection*{Favourite part of the project}
-% 1--2 paragraphs. Which moment or task did you enjoy most, and why that one?
-% Was it a result, a bug you tracked down, or a concept that finally clicked?
-I enjoyed implementing \textbf{Feature selection} which reduced the 56 one-hot-encoded features to a small subset of
-$k$ informative ones before training, so that a model cannot fit chance
-patterns in weak features, which is a real risk with only 316 training students
-per round~\cite{guyon2003feature}. I compared two approaches, both fit on the
-training rows of each round only: a \emph{filter} method, which scores each
-feature on its own with the ANOVA F-test, and a \emph{model-based} method, which
-ranks features by their importance in a Gradient Boosting model. I expected
-selection to matter most for $k$-nearest neighbours, whose distance measure
-weights every feature equally, and least for decision trees, which already
-choose the most useful feature at each split.
-
-The results matched this expectation. For kNN, the filter with $k=5$ raised F1
-from 0.111 to 0.432 and ROC-AUC rose from 0.557
-to 0.657,  and every setting I tested improved kNN in at
-least 80\% of rounds. With all 56 features, irrelevant dimensions dominated the
-distance and kNN rarely predicted ``at risk''. With five features, it matched
-Gradient Boosting (0.432 vs.\ 0.423). For the tree models, no setting helped, and Gradient Boosting's ROC-AUC usually fell, since removing features only discards weak signal that the trees could already
-choose to ignore. Selection therefore matters for distance-based models, but
-not for tree ensembles, on this dataset.
+My favourite part was implementing feature selection, because it was the first
+time a result surprised me and I could explain exactly why. I expected that
+keeping only the most informative features would help every model a little.
+Instead, it barely changed the tree models but transformed kNN, its F1 jumped
+from 0.111 to 0.432 with just five features, which matched Gradient Boosting.
+Working out the reason was very satisfying. Trees
+already choose the best feature at every split, so they can ignore weak features
+on their own, while kNN measures distance using every feature equally, so
+irrelevant features drown out the useful ones.
+It changed how I think about techniques like this, whether one helps depends on
+how the model works, not just on the technique itself.
 
 \subsection*{Least favourite part of the project}
 % 1--2 paragraphs. What was frustrating, tedious or confusing?
@@ -570,7 +560,7 @@ One of the challenging part was when my feature selection results seemed to
 disappear. An early experiment with a single set of folds suggested that keeping
 only the most important features improved both of my Phase~1 tree models, and I
 planned the extension around that. When I re-ran the same comparison with 25
-rounds of repeated cross-validation, the improvement vanished: the selected
+rounds of repeated cross-validation, the improvement vanished, the selected
 models beat the full models in only about half of the rounds, and Gradient
 Boosting's ROC-AUC actually got worse. Working out \emph{why} it failed is what
 turned it around. Trees already pick the best feature at every split, so removing
@@ -588,7 +578,7 @@ the resulting score as its true performance. In Phase~2, I found that simply
 changing the random seed of that split, with the same data and the same model,
 moved Gradient Boosting's F1 anywhere between 0.35 and 0.44. A single split can
 therefore make a model look better or worse purely by chance, depending on which
-students land in the test set. I saw this happen to my own work: an improvement
+students land in the test set. I saw this happen to my own work, an improvement
 from feature selection that looked convincing on one set of folds disappeared once
 I averaged over 25 rounds of repeated stratified cross-validation. Now I see this as the step that decides whether a result can be
 trusted at all, especially on a small dataset where the noise between splits is
@@ -635,7 +625,7 @@ For the Phase~1 tree models the effect on scores is small, but the pattern carri
 over to Phase~2, where it matters much more. Feature selection, distance-based
 models such as kNN, and online learning all give misleading results if test data
 are used during preprocessing. 
-\vspace{5cm}
+\newpage
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
