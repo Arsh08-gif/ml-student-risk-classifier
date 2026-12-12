@@ -554,8 +554,6 @@ It changed how I think about techniques like this, whether one helps depends on
 how the model works, not just on the technique itself.
 
 \subsection*{Least favourite part of the project}
-% 1--2 paragraphs. What was frustrating, tedious or confusing?
-% What made it hard, and how did you get past it (or not)?
 One of the challenging part was when my feature selection results seemed to
 disappear. An early experiment with a single set of folds suggested that keeping
 only the most important features improved both of my Phase~1 tree models, and I
@@ -569,9 +567,6 @@ irrelevant features at all. Testing selection on kNN gave a large and
 consistent gain. The major take away from this was that it is the model's design that decides whether a technique will help or not, and this was also a very interesting finding for me. 
 
 \subsection*{Topic where my perspective changed most}
-% 1--2 paragraphs. Which course topic did you think about differently afterwards?
-% What did you believe before, what changed it, and did your opinion of its
-% usefulness go up or down? (Both parts of the question must be answered.)
 My perspective changed most on model evaluation, in particular cross-validation.
 In Phase~1, I evaluated each model on a single train/validation split and treated
 the resulting score as its true performance. In Phase~2, I found that simply
@@ -585,8 +580,6 @@ trusted at all, especially on a small dataset where the noise between splits is
 as large as the effects being measured.
 
 \subsection*{What I would improve with more time}
-% 1--2 paragraphs. Pick ONE thing you implemented (Phase 1 or 2).
-% What is its weakness, and concretely how would you fix it?
 With more time, I would improve how the number of selected features, $k$, is
 chosen in my feature selection extension. I tested $k \in \{5, 10, 20\}$ and
 reported $k=5$ because it gave the best result, but choosing $k$ after looking at
@@ -600,8 +593,6 @@ $k$, and the reported score would be an unbiased estimate of how the method
 performs on new students. 
 
 \subsection*{New techniques I would try}
-% 1--2 paragraphs. Which new scope item or technique, and why would it suit
-% this problem or this data?
 If I had more time, I would try reinforcement learning to decide how support
 should be allocated. My current models only \emph{flag} students who are
 at risk. They do not say what to do about it, and in practice a school has a
@@ -615,8 +606,6 @@ because it moves from prediction to decision-making, which is the step that
 would actually help students.
 
 \subsection*{Recommendations for future students}
-% Optional. What would have helped you: in the instructions, the starter
-% code, the timeline?
 I would recommend changing how preprocessing is structured in the Phase~1
 starter code. The provided \texttt{preprocess\_data} function imputes, encodes and
 scales the data using all rows before the train/validation split, so information
